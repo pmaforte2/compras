@@ -1,0 +1,11 @@
+{
+  "POST /compras": {"201":"compra","400":"compraVazia","401":"compraSemToken","413":"grande","415":"charset","500":"falhaInterna"},
+  "GET /compras": {"200":"autenticado","401":"semToken"},
+  "GET /health": {"200":"publico","503":"memoriaIndisponivel"},
+  "POST /usuários/registrar": {"201":"cadastro","400":"vazio","409":"duplicado","413":"grande","415":"charset","500":"falhaInterna"},
+  "POST /usuários/login": {"200":"login","400":"vazio","401":"senhaIncorreta","413":"grande","415":"charset","500":"falhaInterna"},
+  "GET /produtos": {"200":"publico"},
+  "POST /produtos": {"201":"produto","400":"produtoVazio","401":"produtoSemToken","413":"grande","415":"charset"},
+  "GET /produtos/{id}": {"200":"produtoExistente","404":"idInexistente"},
+  "GET /compras/{id}": {"200":"compraExistente","401":"idSemToken","404":"compraInexistente"}
+}

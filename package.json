@@ -1,0 +1,25 @@
+{
+  "name": "api-compras",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --env-file-if-exists=.env ./node_modules/mocha/bin/mocha.js --timeout 20000 --reporter mochawesome --reporter-options reportDir=relatorios/mochawesome,reportFilename=relatorio-compras,overwrite=true,html=true,json=false,inline=true \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
+    "mochawesome": "^8.1.1"
+  }
+}
