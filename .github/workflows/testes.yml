@@ -1,0 +1,55 @@
+name: Testes automatizados
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Testes da API
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PORT: '3000'
+      TEST_API_BASE_URL: http://127.0.0.1:3000
+      TEST_API_EMAIL: ana@example.com
+      TEST_API_PASSWORD: 'Compras123!'
+      TEST_API_WRONG_PASSWORD: 'SenhaIncorreta123!'
+    steps:
+      - name: Clonar o projeto
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Iniciar a API
+        run: npm start > "$RUNNER_TEMP/api.log" 2>&1 &
+
+      - name: Aguardar a API responder em /health
+        run: |
+          for tentativa in {1..30}; do
+            if curl --fail --silent --max-time 1 --output /dev/null "$TEST_API_BASE_URL/health"; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "A API não ficou pronta durante as 30 tentativas."
+          cat "$RUNNER_TEMP/api.log"
+          exit 1
+
+      - name: Executar os testes
+        run: npm test
