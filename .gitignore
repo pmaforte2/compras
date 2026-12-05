@@ -1,6 +1,7 @@
 node_modules/
 .env
 /relatorios/
-/relatórios/
+relatórios/
+reports/
 /relatorio-json-schema-*.html
 /relatorio-json-schema-*.json
