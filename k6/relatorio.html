@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k6 | Performance da API de Compras</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; color: #17243a; background: #f5f7fa; margin: 2rem auto; padding: 0 1rem; max-width: 60rem; }
+table { border-collapse: collapse; width: 100%; background: white; }
+th, td { padding: .65rem; border-bottom: 1px solid #d8dee8; text-align: left; }
+thead { background: #e5edf8; }
+</style>
+<h1>Performance da API de Compras</h1>
+<p><strong>Execução reprovada</strong> · 10 VUs no pico · 36,1 s de execução</p>
+<p>2079 requisições · 0 com falha HTTP · 2310 verificações aprovadas · 0 verificações reprovadas</p>
+<p>Limite por operação de p95 &lt; 200 ms, calculado sobre as respostas com o status esperado.</p>
+<table>
+<thead><tr><th>Operação</th><th>HTTP esperado</th><th>Amostras 2xx</th><th>p95 (ms)</th><th>Resultado</th></tr></thead>
+<tbody><tr><th scope="row">GET /health</th><td>200</td><td>231</td><td>258,82</td><td>Reprovado</td></tr>
+<tr><th scope="row">POST /usuários/registrar</th><td>201</td><td>231</td><td>241,35</td><td>Reprovado</td></tr>
+<tr><th scope="row">POST /usuários/login</th><td>200</td><td>231</td><td>291,35</td><td>Reprovado</td></tr>
+<tr><th scope="row">POST /produtos</th><td>201</td><td>231</td><td>153,63</td><td>Aprovado</td></tr>
+<tr><th scope="row">GET /produtos</th><td>200</td><td>231</td><td>102,97</td><td>Aprovado</td></tr>
+<tr><th scope="row">GET /produtos/{id}</th><td>200</td><td>231</td><td>65,83</td><td>Aprovado</td></tr>
+<tr><th scope="row">POST /compras</th><td>201</td><td>231</td><td>56,43</td><td>Aprovado</td></tr>
+<tr><th scope="row">GET /compras</th><td>200</td><td>231</td><td>101,79</td><td>Aprovado</td></tr>
+<tr><th scope="row">GET /compras/{id}</th><td>200</td><td>231</td><td>84,18</td><td>Aprovado</td></tr></tbody>
+</table>
+</html>
